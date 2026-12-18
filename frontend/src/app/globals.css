@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface-base: #F7F8F7;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F1F3F1;
+  --surface-border: #E3E6E3;
+}
+
+.dark {
+  --surface-base: #0B120E;
+  --surface-card: #111B16;
+  --surface-subtle: #17251E;
+  --surface-border: #23362C;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--surface-base);
+    color: #111827;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .dark body {
+    color: #EDF2EE;
+  }
+
+  ::selection {
+    background-color: #ECFCCB;
+    color: #0F2D1E;
+  }
+
+  .dark ::selection {
+    background-color: #365314;
+    color: #ECFCCB;
+  }
+}
+
+/* Global Dark Mode surface & typography harmonization */
+.dark .bg-white {
+  background-color: var(--surface-card) !important;
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(17, 27, 22, 0.9) !important;
+}
+
+.dark .text-forest-900 {
+  color: #E6F4EA !important;
+}
+
+.dark .bg-forest-900.text-white,
+.dark .bg-forest-900 .text-white {
+  color: #FFFFFF !important;
+}
+
+.dark .bg-forest-900 {
+  background-color: #1A4731 !important;
+}
+
+.dark .hover\:bg-forest-800:hover {
+  background-color: #225A3F !important;
+}
+
+.dark .text-forest-700,
+.dark .text-forest-800 {
+  color: #A3E635 !important;
+}
+
+.dark .bg-forest-50 {
+  background-color: #162920 !important;
+}
+
+.dark .bg-lime-50,
+.dark .bg-lime-50\/70,
+.dark .bg-lime-50\/80 {
+  background-color: rgba(132, 204, 22, 0.1) !important;
+}
+
+.dark .text-gray-900 {
+  color: #F1F5F2 !important;
+}
+
+.dark .text-gray-800 {
+  color: #DCE5DF !important;
+}
+
+.dark .text-gray-700 {
+  color: #B9C7BF !important;
+}
+
+.dark .text-gray-600 {
+  color: #9EB0A6 !important;
+}
+
+.dark .text-gray-500 {
+  color: #82968B !important;
+}
+
+.dark .text-gray-400 {
+  color: #6B7F74 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0E1712 !important;
+  color: #EDF2EE !important;
+  border-color: var(--surface-border) !important;
+}
+
+.dark .recharts-cartesian-grid line {
+  stroke: #22332A !important;
+}
+
+/* Minimal enterprise scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #2B4035;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
